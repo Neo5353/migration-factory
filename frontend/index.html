@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migration Factory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Migration Factory</p>
+        <h1>Repo-to-branch migration pipeline for Gemma cutovers</h1>
+        <p class="subcopy">Point the factory at an old repo and branch, then inspect the manifest, rewrite log, truth set, and promotion status from one place.</p>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat"><span>Runs</span><strong id="stat-runs">0</strong></div>
+        <div class="stat"><span>Ready</span><strong id="stat-ready">0</strong></div>
+        <div class="stat"><span>Needs review</span><strong id="stat-review">0</strong></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2>Start migration run</h2>
+          <p>Submit a local repo path or git URL. Candidate endpoint config is optional.</p>
+        </div>
+        <form id="run-form">
+          <label>
+            <span>Repo path or git URL</span>
+            <input name="repo" placeholder="/absolute/path/to/repo or https://github.com/org/repo.git" required>
+          </label>
+          <div class="grid-2">
+            <label>
+              <span>Source branch</span>
+              <input name="source_branch" value="main">
+            </label>
+            <label>
+              <span>Migration branch</span>
+              <input name="migration_branch" value="migration/gemma4-auto">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>
+              <span>Candidate base URL</span>
+              <input name="candidate_base_url" placeholder="http://localhost:11434/v1">
+            </label>
+            <label>
+              <span>Candidate model</span>
+              <input name="candidate_model" placeholder="gemma-4">
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>
+              <span>Baseline base URL</span>
+              <input name="baseline_base_url" placeholder="https://api.openai.com/v1">
+            </label>
+            <label>
+              <span>Baseline model</span>
+              <input name="baseline_model" placeholder="gpt-3.5-turbo">
+            </label>
+          </div>
+          <button type="submit">Run migration</button>
+          <p class="status" id="form-status">Idle.</p>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <h2>Recent runs</h2>
+          <p>Newest first. Click a run for full details.</p>
+        </div>
+        <div id="run-list" class="run-list"></div>
+      </section>
+
+      <section class="panel details-panel">
+        <div class="panel-head">
+          <h2>Run details</h2>
+          <p id="detail-title">Select a run to inspect the migration record.</p>
+        </div>
+        <div id="run-details" class="run-details empty">No run selected yet.</div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "openai_to_gemma",
+  "description": "Deterministic rewrite rules for common OpenAI-style model configuration to a hosted Gemma endpoint.",
+  "defaults": {
+    "candidate_model": "gemma-4",
+    "candidate_base_url": "http://localhost:11434/v1",
+    "candidate_env_model": "GEMMA_MODEL",
+    "candidate_env_base_url": "GEMMA_BASE_URL",
+    "candidate_env_api_key": "GEMMA_API_KEY"
+  },
+  "model_replacements": [
+    "gpt-3.5-turbo",
+    "gpt-3.5-turbo-16k",
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-instruct"
+  ],
+  "base_url_markers": [
+    "https://api.openai.com/v1",
+    "api.openai.com/v1"
+  ],
+  "env_map": {
+    "OPENAI_API_KEY": "GEMMA_API_KEY",
+    "OPENAI_BASE_URL": "GEMMA_BASE_URL",
+    "OPENAI_MODEL": "GEMMA_MODEL"
+  },
+  "file_globs": [
+    "*.py",
+    "*.js",
+    "*.ts",
+    "*.tsx",
+    "*.jsx",
+    "*.json",
+    "*.yaml",
+    "*.yml",
+    "*.env*",
+    "*.md"
+  ]
+}
