@@ -27,6 +27,11 @@ It includes:
 
 It does **not** pretend to solve every repo pattern automatically. The backend records unsupported cases and promotes them to `needs_review` or `blocked` instead of faking success.
 
+## Documentation
+
+- Repo overview and operator notes: this README
+- Full architecture and rollout plan: [`docs/FULL-PLAN.md`](docs/FULL-PLAN.md)
+
 ## Project layout
 
 ```text
